@@ -6,12 +6,13 @@ import Footer from './components/Footer/Footer'
 
 function Layout() {
   return (
-    <>
-        <Header />
+    <div className="flex flex-col min-h-screen bg-white">
+      <Header />
+      <main className="flex-grow w-full pt-16 lg:pt-20">
         <Outlet />
-        <Footer />
-    </>
-
+      </main>
+      <Footer />
+    </div>
   )
 }
 
