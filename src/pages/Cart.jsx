@@ -36,10 +36,10 @@ export default function Cart() {
 
                 {cartItems.length === 0 ? (
                     <div className="text-center py-12 sm:py-16">
-                        <p className="text-lg sm:text-xl text-gray-700 mb-6 font-light">Your cart is empty</p>
+                        <p className="text-lg sm:text-xl text-gray-700 mb-6 font-normal">Your cart is empty</p>
                         <Link
                             to="/products"
-                            className="inline-block px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-light tracking-wide transition-all duration-300"
+                            className="inline-block px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-medium tracking-wide transition-all duration-300"
                         >
                             Continue Shopping
                         </Link>
@@ -68,7 +68,7 @@ export default function Cart() {
                                             <h3 className="text-base sm:text-lg font-normal tracking-tight text-gray-900 mb-1 sm:mb-2">
                                                 {item.name}
                                             </h3>
-                                            <p className="text-base sm:text-lg font-light text-gray-700 mb-3 sm:mb-0">
+                                            <p className="text-base sm:text-lg font-normal text-gray-700 mb-3 sm:mb-0">
                                                 ${item.price.toFixed(2)}
                                             </p>
                                         </div>
@@ -116,30 +116,30 @@ export default function Cart() {
                                 </h2>
 
                                 <div className="space-y-4 mb-6 pb-6 border-b border-gray-200">
-                                    <div className="flex justify-between text-base sm:text-lg text-gray-700 font-light">
+                                    <div className="flex justify-between text-base sm:text-lg text-gray-700 font-normal">
                                         <span>Subtotal</span>
-                                        <span className="font-normal">${subtotal.toFixed(2)}</span>
+                                        <span className="font-medium">${subtotal.toFixed(2)}</span>
                                     </div>
-                                    <div className="flex justify-between text-base sm:text-lg text-gray-700 font-light">
+                                    <div className="flex justify-between text-base sm:text-lg text-gray-700 font-normal">
                                         <span>Shipping</span>
-                                        <span className="font-normal">
+                                        <span className="font-medium">
                                             {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}
                                         </span>
                                     </div>
                                 </div>
 
-                                <div className="flex justify-between text-lg sm:text-xl font-normal text-gray-900 mb-6">
+                                <div className="flex justify-between text-lg sm:text-xl font-medium text-gray-900 mb-6">
                                     <span>Total</span>
                                     <span>${total.toFixed(2)}</span>
                                 </div>
 
-                                <button className="w-full px-6 py-3 sm:py-4 bg-gray-900 hover:bg-gray-800 text-white font-light tracking-wide transition-all duration-300 text-base sm:text-lg mb-4">
+                                <button className="w-full px-6 py-3 sm:py-4 bg-gray-900 hover:bg-gray-800 text-white font-medium tracking-wide transition-all duration-300 text-base sm:text-lg mb-4">
                                     Checkout
                                 </button>
 
                                 <Link
                                     to="/products"
-                                    className="block w-full text-center px-6 py-3 text-base sm:text-lg font-light text-gray-700 hover:text-gray-900 transition-colors duration-300"
+                                    className="block w-full text-center px-6 py-3 text-base sm:text-lg font-normal text-gray-700 hover:text-gray-900 transition-colors duration-300"
                                 >
                                     Continue Shopping
                                 </Link>
@@ -151,4 +151,3 @@ export default function Cart() {
         </div>
     );
 }
-

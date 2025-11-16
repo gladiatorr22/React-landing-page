@@ -27,7 +27,7 @@ export default function Login() {
                     <h2 className="mt-6 text-center text-3xl sm:text-4xl font-normal tracking-tight text-gray-900">
                         Login
                     </h2>
-                    <p className="mt-2 text-center text-sm sm:text-base text-gray-700 font-light">
+                    <p className="mt-2 text-center text-sm sm:text-base text-gray-700 font-normal">
                         Sign in to your account to continue
                     </p>
                 </div>
@@ -81,7 +81,7 @@ export default function Login() {
                         </div>
 
                         <div className="text-sm">
-                            <a href="#" className="font-light text-gray-700 hover:text-gray-900">
+                            <a href="#" className="font-normal text-gray-700 hover:text-gray-900">
                                 Forgot your password?
                             </a>
                         </div>
@@ -90,7 +90,7 @@ export default function Login() {
                     <div>
                         <button
                             type="submit"
-                            className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm sm:text-base font-light tracking-wide rounded-lg text-white bg-gray-900 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 transition-all duration-300"
+                            className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm sm:text-base font-medium tracking-wide rounded-lg text-white bg-gray-900 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 transition-all duration-300"
                         >
                             Login
                         </button>
@@ -99,7 +99,7 @@ export default function Login() {
                     <div className="text-center">
                         <p className="text-sm sm:text-base text-gray-600">
                             Don't have an account?{' '}
-                            <Link to="#" className="font-light text-gray-700 hover:text-gray-900">
+                            <Link to="#" className="font-normal text-gray-700 hover:text-gray-900">
                                 Sign up
                             </Link>
                         </p>
@@ -109,4 +109,3 @@ export default function Login() {
         </div>
     );
 }
-

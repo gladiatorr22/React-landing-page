@@ -5,6 +5,7 @@ import { NavLink } from 'react-router-dom'
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [skinTypesDropdownOpen, setSkinTypesDropdownOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false) // Added for search
   const cartItemCount = 0 // This will be dynamic in a real app
 
   return (
@@ -13,7 +14,7 @@ function Header() {
         <div className="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center group">
-            <span className="text-xl sm:text-2xl font-light tracking-tight text-gray-900 group-hover:text-gray-700 transition-colors duration-300">
+            <span className="text-xl sm:text-2xl logo-font text-gray-900 group-hover:text-gray-700 transition-colors duration-300">
               Radiance
             </span>
           </Link>
@@ -25,7 +26,7 @@ function Header() {
                 <NavLink
                   to="/products"
                   className={({ isActive }) =>
-                    `text-sm font-light tracking-wide transition-all duration-300 ${
+                    `text-sm font-normal tracking-wide transition-all duration-300 ${
                       isActive
                         ? 'text-gray-900'
                         : 'text-gray-600 hover:text-gray-900'
@@ -39,7 +40,7 @@ function Header() {
                 <button
                   onMouseEnter={() => setSkinTypesDropdownOpen(true)}
                   onMouseLeave={() => setSkinTypesDropdownOpen(false)}
-                  className="text-sm font-light tracking-wide text-gray-600 hover:text-gray-900 transition-all duration-300 flex items-center"
+                  className="text-sm font-normal tracking-wide text-gray-600 hover:text-gray-900 transition-all duration-300 flex items-center"
                 >
                   Skin Types
                   <svg className="ml-1 h-3 w-3 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,7 +64,7 @@ function Header() {
                 <NavLink
                   to="/our-story"
                   className={({ isActive }) =>
-                    `text-sm font-light tracking-wide transition-all duration-300 ${
+                    `text-sm font-normal tracking-wide transition-all duration-300 ${
                       isActive
                         ? 'text-gray-900'
                         : 'text-gray-600 hover:text-gray-900'
@@ -77,7 +78,7 @@ function Header() {
                 <NavLink
                   to="/contact"
                   className={({ isActive }) =>
-                    `text-sm font-light tracking-wide transition-all duration-300 ${
+                    `text-sm font-normal tracking-wide transition-all duration-300 ${
                       isActive
                         ? 'text-gray-900'
                         : 'text-gray-600 hover:text-gray-900'
@@ -94,6 +95,7 @@ function Header() {
           <div className="hidden items-center space-x-6 lg:flex lg:order-3">
             {/* Search Icon */}
             <button
+              onClick={() => setIsSearchOpen(true)} // Toggle search
               className="p-2 text-gray-600 hover:text-gray-900 transition-all duration-300 focus:outline-none"
               aria-label="Search"
             >
@@ -179,7 +181,7 @@ function Header() {
               to="/products"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
-                `block px-3 py-2 text-base font-light rounded-md transition-colors duration-200 ${
+                `block px-3 py-2 text-base font-normal rounded-md transition-colors duration-200 ${
                   isActive
                     ? 'text-gray-900 bg-gray-50'
                     : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
@@ -189,7 +191,7 @@ function Header() {
               Shop All
             </NavLink>
             <button
-              className="w-full text-left block px-3 py-2 text-base font-light rounded-md text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200"
+              className="w-full text-left block px-3 py-2 text-base font-normal rounded-md text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200"
             >
               Skin Types
             </button>
@@ -197,7 +199,7 @@ function Header() {
               to="/our-story"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
-                `block px-3 py-2 text-base font-light rounded-md transition-colors duration-200 ${
+                `block px-3 py-2 text-base font-normal rounded-md transition-colors duration-200 ${
                   isActive
                     ? 'text-gray-900 bg-gray-50'
                     : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
@@ -210,7 +212,7 @@ function Header() {
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
-                `block px-3 py-2 text-base font-light rounded-md transition-colors duration-200 ${
+                `block px-3 py-2 text-base font-normal rounded-md transition-colors duration-200 ${
                   isActive
                     ? 'text-gray-900 bg-gray-50'
                     : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
@@ -234,6 +236,43 @@ function Header() {
           </div>
         </div>
       </nav>
+
+      {/* Search Overlay */}
+      {isSearchOpen && (
+        <div 
+          className="fixed inset-0 z-[99] bg-black/30 backdrop-blur-sm animate-fade-in" 
+          onClick={() => setIsSearchOpen(false)}
+        >
+          <div 
+            className="relative w-full max-w-xl mx-auto mt-24 sm:mt-32 p-6" 
+            onClick={(e) => e.stopPropagation()}
+          >
+            <input
+              type="search"
+              placeholder="Search for products..."
+              className="w-full p-4 pl-6 pr-16 text-lg text-gray-900 bg-white border border-gray-300 rounded-lg shadow-xl focus:ring-2 focus:ring-gray-900 focus:outline-none"
+              autoFocus
+            />
+            <button
+              onClick={() => setIsSearchOpen(false)}
+              className="absolute top-1/2 right-3 -translate-y-1/2 h-full px-5 text-gray-600 hover:text-gray-900"
+              aria-label="Close search"
+            >
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

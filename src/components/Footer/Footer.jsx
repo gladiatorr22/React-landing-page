@@ -12,7 +12,7 @@ export default function Footer() {
     }
 
     return (
-        <footer className="w-full bg-white border-t border-gray-200">
+        <footer className="w-full bg-gradient-to-t from-purple-50/40 via-pink-50/30 to-white border-t border-gray-200/50">
             <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
                 {/* Newsletter Section */}
                 <div className="mb-16 sm:mb-20 pb-16 sm:pb-20 border-b border-gray-200">
@@ -31,7 +31,7 @@ export default function Footer() {
                             />
                             <button
                                 type="submit"
-                                className="px-8 py-4 bg-gray-900 hover:bg-gray-800 text-white font-light tracking-wide transition-all duration-300 text-sm sm:text-base whitespace-nowrap"
+                                className="px-8 py-4 bg-gray-900 hover:bg-gray-800 text-white font-medium tracking-wide transition-all duration-300 text-sm sm:text-base whitespace-nowrap"
                             >
                                 Subscribe
                             </button>
@@ -43,7 +43,7 @@ export default function Footer() {
                     {/* Brand Name */}
                     <div className="mb-4 md:mb-0">
                         <Link to="/" className="inline-block">
-                            <span className="text-2xl sm:text-3xl font-normal tracking-tight text-gray-900">
+                            <span className="text-2xl sm:text-3xl logo-font text-gray-900">
                                 Radiance
                             </span>
                         </Link>
@@ -60,7 +60,7 @@ export default function Footer() {
                                 <li>
                                     <Link 
                                         to="/products" 
-                                        className="text-sm text-gray-600 font-light hover:text-gray-900 transition-colors duration-300"
+                                        className="text-sm text-gray-600 font-normal hover:text-gray-900 transition-colors duration-300"
                                     >
                                         Cleansers
                                     </Link>
@@ -68,7 +68,7 @@ export default function Footer() {
                                 <li>
                                     <Link 
                                         to="/products" 
-                                        className="text-sm text-gray-600 font-light hover:text-gray-900 transition-colors duration-300"
+                                        className="text-sm text-gray-600 font-normal hover:text-gray-900 transition-colors duration-300"
                                     >
                                         Serums
                                     </Link>
@@ -76,7 +76,7 @@ export default function Footer() {
                                 <li>
                                     <Link 
                                         to="/products" 
-                                        className="text-sm text-gray-600 font-light hover:text-gray-900 transition-colors duration-300"
+                                        className="text-sm text-gray-600 font-normal hover:text-gray-900 transition-colors duration-300"
                                     >
                                         Moisturizers
                                     </Link>
@@ -93,7 +93,7 @@ export default function Footer() {
                                 <li>
                                     <a
                                         href="#"
-                                        className="text-sm text-gray-600 font-light hover:text-gray-900 transition-colors duration-300"
+                                        className="text-sm text-gray-600 font-normal hover:text-gray-900 transition-colors duration-300"
                                         target="_blank"
                                         rel="noreferrer"
                                     >
@@ -103,7 +103,7 @@ export default function Footer() {
                                 <li>
                                     <a
                                         href="#"
-                                        className="text-sm text-gray-600 font-light hover:text-gray-900 transition-colors duration-300"
+                                        className="text-sm text-gray-600 font-normal hover:text-gray-900 transition-colors duration-300"
                                         target="_blank"
                                         rel="noreferrer"
                                     >
@@ -122,7 +122,7 @@ export default function Footer() {
                                 <li>
                                     <Link 
                                         to="#" 
-                                        className="text-sm text-gray-600 font-light hover:text-gray-900 transition-colors duration-300"
+                                        className="text-sm text-gray-600 font-normal hover:text-gray-900 transition-colors duration-300"
                                     >
                                         Privacy Policy
                                     </Link>
@@ -130,7 +130,7 @@ export default function Footer() {
                                 <li>
                                     <Link 
                                         to="#" 
-                                        className="text-sm text-gray-600 font-light hover:text-gray-900 transition-colors duration-300"
+                                        className="text-sm text-gray-600 font-normal hover:text-gray-900 transition-colors duration-300"
                                     >
                                         Terms &amp; Conditions
                                     </Link>
@@ -143,7 +143,7 @@ export default function Footer() {
                 {/* Bottom Section */}
                 <div className="mt-16 sm:mt-20 pt-8 border-t border-gray-200">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <span className="text-xs text-gray-500 text-center sm:text-left font-light">
+                        <span className="text-xs text-gray-500 text-center sm:text-left font-normal">
                             © 2024 Radiance. All Rights Reserved.
                         </span>
                     </div>
